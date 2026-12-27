@@ -39,7 +39,7 @@ for /f "tokens=*" %%f in ('dir "Source\MIX\" /a:d /b') do (
 
 :repeat
 for /f %%N in ('tasklist /FI "IMAGENAME eq %ar%" /FO CSV /NH ^| find /I /C "%ar%"') do (
-	timeout /t 1 > nul
+	ping -n 2 127.0.0.1 > nul
 	set "count=%%N"
 	)
 
